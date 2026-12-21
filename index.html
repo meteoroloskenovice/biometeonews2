@@ -1462,7 +1462,14 @@ document.addEventListener('DOMContentLoaded',()=>{
    LOCAL STORAGE
 ============================================================ */
 
+/* Both copies of the site share ONE article file: biometeonews2/articles.json */
+function pinDataSource(){
+  Object.assign(STATE.settings,{ghOwner:'meteoroloskenovice',ghRepo:'biometeonews2',ghBranch:'main',ghFilePath:'articles.json'});
+}
+
 function loadLocalState(){
+
+  pinDataSource();
 
   try{
 
@@ -1481,6 +1488,7 @@ function loadLocalState(){
       STATE.articles=JSON.parse(a);
     }
 
+    pinDataSource();
     migrateCats();
 
   }catch(e){
@@ -2792,7 +2800,7 @@ async function loadArticles(){
 
   try{
 
-    const r=await fetch(ghFilePath||'articles.json',{cache:'no-store'});
+    const r=await fetch('/biometeonews2/articles.json',{cache:'no-store'});
 
     if(r.ok){
 
@@ -4613,6 +4621,7 @@ function saveSettings(){
   STATE.settings.ghBranch=document.getElementById('ghBranch').value.trim()||'main';
   STATE.settings.ghFilePath=document.getElementById('ghFilePath').value.trim()||'articles.json';
   STATE.settings.translateKey=document.getElementById('translateKey').value.trim();
+  pinDataSource();
 
   saveLocalState();
 
